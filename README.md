@@ -6,11 +6,11 @@
 
 ## MVP / PoC
 
-- [ ] Räume mit Intervall in Tagen
-- [ ] Pegel = Tage seit Putzen / Intervall, als Fluss-Visual
-- [ ] Tippen = geputzt
-- [ ] Eingang verschmutzt an Regentagen schneller (Open-Meteo)
-- [ ] Liste nach Dringlichkeit
+- [x] Räume mit Intervall in Tagen
+- [x] Pegel = Tage seit Putzen / Intervall, als Fluss-Visual
+- [x] Tippen = geputzt
+- [x] Eingang verschmutzt an Regentagen schneller (Open-Meteo)
+- [x] Liste nach Dringlichkeit
 
 **Fertig, wenn** Ich sehe sofort, welcher Raum dran ist.
 
@@ -35,8 +35,8 @@ Den Inhalt von [`PROMPT.md`](PROMPT.md) in Claude, ChatGPT oder ein anderes Mode
 
 ## Log
 
-- Modell(e):
-- Aktive Prompting-Zeit:
-- Von Hand korrigiert:
-- Bester Prompt:
+- Modell(e): Vibe Code (mistral-large-4-0), umgesetzt auf Basis von PROMPT.md
+- Aktive Prompting-Zeit: 1 Session
+- Von Hand korrigiert: nein
+- Bester Prompt: PROMPT.md unverändert
 - Link: https://24times26.github.io/19-putz-pegel/
