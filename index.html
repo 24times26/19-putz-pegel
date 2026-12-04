@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efede8">
-<title>Clean Now · Putz-Pegel</title>
+<title>Clean Now · Task tracker</title>
 <style>
 @font-face{font-family:Zuricc;src:url(fonts/Zuricc-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Zuricc;src:url(fonts/Zuricc-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Zuricc Display";src:url(fonts/ZuriccDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{--paper:#efede8;--ink:#0d0d0d;--rule:#b9b4aa;--cobalt:#2340b8;--brass:#e4b22f;--vermilion:#ff4a1c;--pad:clamp(16px,4vw,44px)}
+:root{--paper:#f4f1e8;--ink:#11100e;--rule:#b9b4aa;--cobalt:#2916d4;--brass:#ffe500;--vermilion:#ff4c14;--pad:clamp(16px,4vw,44px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.35 Zuricc,"Helvetica Neue",Arial,sans-serif}
 main{max-width:1050px;margin:auto;padding:env(safe-area-inset-top) max(var(--pad),env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{min-height:44px;min-width:44px;cursor:pointer;font-weight:900}
 button:disabled{cursor:default;opacity:.55}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -21,28 +21,33 @@ button:disabled{cursor:default;opacity:.55}
 header,.section-head,.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{min-height:68px;border-bottom:3px solid var(--ink)}
 .brand{font-size:1.15rem;font-weight:900}
-.brand span{font-size:.85rem;font-weight:400;margin-left:.45rem}
+.top-actions{display:flex;align-items:center;gap:8px}
+#language{width:auto;font-weight:900}
 button.plain{background:none;border:0;padding:0 .4rem}
 button.solid,button.outline{background:var(--ink);border:2px solid var(--ink);color:var(--paper);padding:0 .8rem}
 button.outline{background:transparent;color:var(--ink)}
-.hero{--accent:var(--cobalt);--on-accent:var(--paper);background:var(--accent);color:var(--on-accent);padding:clamp(20px,5vw,52px);display:grid;align-items:end;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px}
+.hero{--accent:var(--cobalt);--on-accent:#fff;background:var(--accent);color:var(--on-accent);padding:clamp(22px,5vw,58px);display:grid;align-items:end;gap:22px;min-height:clamp(320px,58vh,550px)}
 .hero[data-state=soon]{--accent:var(--brass);--on-accent:var(--ink)}
 .hero[data-state=due]{--accent:var(--vermilion);--on-accent:var(--ink)}
-.hero[data-state=empty]{--accent:var(--ink);--on-accent:var(--paper)}
-.hero h1{margin:.15em 0 0;font-size:clamp(2.25rem,7vw,5rem);font-weight:900;line-height:.98;letter-spacing:-.055em;overflow-wrap:anywhere}
+.hero[data-state=late]{--accent:#d20042;--on-accent:#fff}
+.hero[data-state=empty]{--accent:#181521;--on-accent:#e6ff37}
+.hero h1{margin:.13em 0 0;font-size:clamp(3.3rem,11vw,8.4rem);font-weight:900;line-height:.86;letter-spacing:-.062em;overflow-wrap:anywhere;text-wrap:balance}
 .hero p{margin:0}
 .hero-label{text-transform:uppercase;font-size:.8rem;letter-spacing:.12em;font-weight:900}
-.hero-number{font:900 clamp(3.5rem,12vw,10rem)/.8 "Zuricc Display",Zuricc,sans-serif;letter-spacing:-.065em;white-space:nowrap}
-.hero-number[data-wide=true]{font-size:clamp(1.5rem,6vw,5rem)}
-.hero-number span{font:900 .32em Zuricc,sans-serif;margin-left:.15em}
-.hero .outline{justify-self:start;border-color:currentColor;color:inherit}
-.hero-detail{align-self:center}
+.hero-detail{font-size:clamp(1.1rem,2.6vw,1.7rem);max-width:37ch}
+.hero-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:14px}
+.hero-number{font:900 clamp(2.25rem,6vw,4.25rem)/.8 "Zuricc Display",Zuricc,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.hero-number span{font:900 .38em Zuricc,sans-serif;margin-left:.15em}
+.hero .outline{border-color:currentColor;color:inherit}
+.hero-meta{font-size:.9rem;font-weight:900}
+.completed-list{margin-top:16px}
+.completed-list summary{cursor:pointer;font-weight:900;min-height:44px;padding:10px 0}
 .sections{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,235px);gap:32px;margin-top:25px}
 .section-head{border-bottom:3px solid var(--ink);min-height:52px}
 .section-head h2{font-size:1.6rem;line-height:1;margin:0}
 .hint,#weather,#sync-status,.status{font-size:.875rem}
 .hint{margin:.6rem 0}
-#list{list-style:none;margin:0;padding:0}
+#list,#completed-list{list-style:none;margin:0;padding:0}
 .room{border-bottom:1px solid var(--rule)}
 .room-front{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;touch-action:pan-y;padding:8px 0}
 .room-copy{min-width:0}
@@ -56,6 +61,7 @@ button.room-copy:disabled{opacity:1}
 .fill{display:block;height:100%;background:var(--cobalt)}
 .room[data-state=soon] .fill{background:#a17500}
 .room[data-state=due] .fill{background:#cd310c}
+.room[data-state=late] .fill{background:#d20042}
 .actions{display:flex;flex-wrap:wrap;gap:4px 10px;padding:3px 0 10px}
 .actions .danger{color:#a52509}
 aside{align-self:start}
@@ -70,90 +76,164 @@ dialog::backdrop{background:#0d0d0db8}
 .dialog-head h2{margin:0;font-size:1.5rem;line-height:1}
 form{display:grid;gap:14px}
 label{display:grid;gap:4px;font-weight:900}
-input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding:0 .5rem;background:none;border-radius:0}
+input,select{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding:0 .5rem;background:none;border-radius:0}
 .dialog-actions{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:670px){.sections{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(2rem,8vw,3.7rem)}}
-@media(max-width:390px){.brand span{display:none}.hero{column-gap:8px}.hero-number{font-size:clamp(2.6rem,13vw,4rem)}}
+@media(max-width:670px){.sections{grid-template-columns:1fr;gap:26px}}
+@media(max-width:390px){header{gap:4px}.top-actions{gap:3px}.brand{font-size:1rem}#language{padding:0 .2rem}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="brand">Clean Now <span>Putz-Pegel</span></div>
-    <button type="button" class="plain" id="household-button">Haushalt</button>
+    <div class="brand">Clean Now</div>
+    <div class="top-actions">
+      <select id="language" aria-label="Language">
+        <option value="en" lang="en">EN</option><option value="de" lang="de">DE</option>
+        <option value="fr" lang="fr">FR</option><option value="es" lang="es">ES</option>
+      </select>
+      <button type="button" class="plain" id="household-button" data-copy="household">Household</button>
+    </div>
   </header>
   <section class="hero" id="hero" aria-labelledby="hero-room" data-state="empty">
-    <div><p class="hero-label" id="hero-label">Putz-Pegel</p><h1 id="hero-room">Keine Räume</h1></div>
-    <p class="hero-number" id="hero-number" hidden><b id="hero-value"></b><span> %</span></p>
-    <p class="hero-detail" id="hero-detail"></p>
-    <button type="button" class="outline" id="hero-clean" hidden>Geputzt</button>
+    <div><p class="hero-label" id="hero-label">Up next</p><h1 id="hero-room"></h1></div>
+    <div>
+      <p class="hero-detail" id="hero-detail"></p>
+      <div class="hero-bottom">
+        <p class="hero-number" id="hero-number" hidden><b id="hero-value"></b><span> %</span></p>
+        <p class="hero-meta" id="hero-meta"></p>
+        <button type="button" class="outline" id="hero-clean" data-copy="done" hidden>Done</button>
+      </div>
+    </div>
   </section>
   <p class="status" id="notice" role="status"></p>
   <div class="sections">
     <section aria-labelledby="rooms-heading">
-      <div class="section-head"><h2 id="rooms-heading">Räume</h2><button type="button" class="plain" id="add">+ Raum</button></div>
-      <p class="hint" id="swipe-hint">Links wischen zum Bearbeiten oder Löschen. Rechts wischen für «Reinigung rückgängig».</p>
+      <div class="section-head"><h2 id="rooms-heading" data-copy="tasks">Tasks</h2><button type="button" class="plain" id="add" data-copy="add">+ Task</button></div>
+      <p class="hint" id="swipe-hint" data-copy="swipe"></p>
       <ul id="list" aria-describedby="swipe-hint"></ul>
+      <details class="completed-list" id="completed" hidden>
+        <summary id="completed-summary"></summary>
+        <ul id="completed-list"></ul>
+      </details>
     </section>
     <aside>
       <section aria-labelledby="weather-heading">
-        <h2 id="weather-heading">Regen am Eingang</h2>
-        <p id="weather" role="status">Mit deinem Standort den Regenzuschlag für heute prüfen.</p>
-        <button type="button" class="outline" id="weather-button">Regen prüfen</button>
+        <h2 id="weather-heading" data-copy="weatherTitle"></h2>
+        <p id="weather" role="status"></p>
+        <button type="button" class="outline" id="weather-button" data-copy="rainCheck"></button>
       </section>
     </aside>
   </div>
 </main>
 <dialog id="room-dialog" aria-labelledby="room-title">
   <form id="room-form">
-    <div class="dialog-head"><h2 id="room-title">Neuer Raum</h2><button type="button" class="plain" id="cancel-room">Schliessen</button></div>
-    <label>Name <input id="room-name" required maxlength="24" placeholder="z. B. Küche"></label>
-    <label>Putzintervall in Tagen <input id="room-interval" type="number" min="1" max="90" required value="7"></label>
-    <label id="room-date-label">Zuletzt geputzt <input id="room-date" type="datetime-local"></label>
-    <button type="submit" class="solid">Speichern</button>
+    <div class="dialog-head"><h2 id="room-title"></h2><button type="button" class="plain" id="cancel-room" data-copy="close"></button></div>
+    <label><span data-copy="preset"></span><select id="preset"></select></label>
+    <p class="hint" id="preset-line" hidden></p>
+    <label><span data-copy="name"></span><input id="room-name" required maxlength="60"></label>
+    <label id="type-label"><span data-copy="taskType"></span><select id="task-type"><option value="repeat" data-copy="repeat"></option><option value="once" data-copy="once"></option></select></label>
+    <label id="interval-label"><span data-copy="interval"></span><input id="room-interval" type="number" min="1" max="3650" value="7"></label>
+    <label id="room-date-label"><span data-copy="lastDone"></span><input id="room-date" type="datetime-local"></label>
+    <label id="due-date-label"><span data-copy="deadline"></span><input id="due-date" type="datetime-local"></label>
+    <button type="submit" class="solid" data-copy="save"></button>
   </form>
 </dialog>
 <dialog id="delete-dialog" aria-labelledby="delete-title">
   <form id="delete-form">
-    <div class="dialog-head"><h2 id="delete-title">Raum löschen?</h2></div>
+    <div class="dialog-head"><h2 id="delete-title" data-copy="deleteTitle"></h2></div>
     <p id="delete-description"></p>
     <div class="dialog-actions">
-      <button type="submit" class="solid">Raum löschen</button>
-      <button type="button" class="outline" id="cancel-delete" autofocus>Abbrechen</button>
+      <button type="submit" class="solid" data-copy="deleteTask"></button>
+      <button type="button" class="outline" id="cancel-delete" autofocus data-copy="cancel"></button>
     </div>
   </form>
 </dialog>
 <dialog id="household-dialog" aria-labelledby="household-title">
-  <div class="dialog-head"><h2 id="household-title">Haushalt</h2><button type="button" class="plain" id="close-household">Schliessen</button></div>
+  <div class="dialog-head"><h2 id="household-title" data-copy="household"></h2><button type="button" class="plain" id="close-household" data-copy="close"></button></div>
   <p id="sync-status" role="status"></p>
-  <label id="household-link-label" hidden>Link fürs Heimnetz <input id="household-link" readonly></label>
+  <label id="household-link-label" hidden><span data-copy="homeLink"></span><input id="household-link" readonly></label>
   <div class="dialog-actions">
-    <button type="button" id="start-household" class="solid" hidden>Diese Räume übernehmen</button>
-    <button type="button" id="copy-link" class="outline" hidden>Link kopieren</button>
+    <button type="button" id="start-household" class="solid" hidden data-copy="shareTasks"></button>
+    <button type="button" id="copy-link" class="outline" hidden data-copy="copyLink"></button>
   </div>
   <div class="dialog-actions" id="transfer-actions">
-    <button type="button" id="export" class="outline">Räume exportieren</button>
-    <button type="button" id="import" class="outline">Räume importieren</button>
+    <button type="button" id="export" class="outline" data-copy="export"></button>
+    <button type="button" id="import" class="outline" data-copy="import"></button>
     <input id="import-file" type="file" accept=".json,application/json" hidden>
   </div>
-  <p><a href="https://github.com/24times26/19-putz-pegel#haushalt-im-heimnetz" target="_blank" rel="noopener">Heimnetz und Home Assistant einrichten</a></p>
+  <p><a href="https://github.com/24times26/19-putz-pegel#haushalt-im-heimnetz" target="_blank" rel="noopener" data-copy="setupHelp"></a></p>
 </dialog>
+<script src="copy.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const DAY = 86400000;
   const KEY = 'putzPegelRooms';
   const API = new URL('api/household', location.href);
-  const defaults = () => [['Eingang', 3, 5], ['Küche', 7, 2], ['Bad', 7, 6], ['Wohnzimmer', 14, 9]]
-    .map(([name, interval, days]) => ({ id: newId(), name, interval, last: Date.now() - days * DAY, previous: null }));
+  const languages = ['en', 'de', 'fr', 'es'];
+  const locales = ['en-GB', 'de-CH', 'fr-CH', 'es'];
+  let language = 'en';
+  try {
+    const choice = localStorage.getItem('cleanNowLanguage') || navigator.language.split('-')[0];
+    if (languages.includes(choice)) language = choice;
+  } catch {}
+  const local = options => options[languages.indexOf(language)];
+  const t = (key, values = {}) => local(copy[key]).replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const taskName = task => {
+    const preset = presets[task.preset];
+    return preset && task.name === preset.names[0] ? local(preset.names) : task.name;
+  };
+  const defaults = () => [['entry', 5], ['kitchen', 2], ['bathroom', 6], ['living', 9]]
+    .map(([preset, days]) => ({ id: newId(), preset, name: presets[preset].names[0],
+      interval: presets[preset].days, last: Date.now() - days * DAY, previous: null }));
 
   let rooms = loadLocal();
   let mode = 'local', revision = 0, reachable = false, busy = false, checking = false;
   let editing = null, deleting = null, expanded = null, actionSet = 'all', gesture = null;
-  let rainDate = '';
+  let rainDate = '', weatherStatus = ['weatherIntro'];
+
+  function setWeather(...message) {
+    weatherStatus = message;
+    $('weather').textContent = t(...message);
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = local(locales);
+    document.title = t('title');
+    $('language').value = language;
+    $('language').setAttribute('aria-label', t('language'));
+    document.querySelectorAll('[data-copy]').forEach(element => { element.textContent = t(element.dataset.copy); });
+    setWeather(...weatherStatus);
+    render();
+  }
+
+  $('language').onchange = event => {
+    language = event.target.value;
+    try { localStorage.setItem('cleanNowLanguage', language); } catch {}
+    notify('');
+    applyLanguage();
+  };
 
   function newId() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function validTime(value) {
+    return Number.isSafeInteger(value) && value >= 0 && value <= 8640000000000000;
+  }
+
+  function validTask(task) {
+    return task && typeof task.name === 'string' && task.name.trim()
+      && Array.from(task.name).length <= 60 && Number.isInteger(task.interval)
+      && task.interval >= 1 && task.interval <= 3650 && validTime(task.last)
+      && (task.preset === undefined || Object.hasOwn(presets, task.preset))
+      && (task.due === undefined ? task.done === undefined : validTime(task.due) && typeof task.done === 'boolean');
+  }
+
+  function taskData(task, id = task.id) {
+    const { last, name, interval, previous, preset, due, done } = task;
+    return { id, name: name.trim(), interval, last, previous: validTime(previous) && previous <= last ? previous : null,
+      ...(preset ? { preset } : {}), ...(due !== undefined ? { due, done } : {}) };
   }
 
   function loadLocal() {
@@ -161,15 +241,11 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       const saved = JSON.parse(localStorage.getItem(KEY));
       if (Array.isArray(saved)) {
         const ids = new Set();
-        return saved.filter(room => room && typeof room.name === 'string' && room.name.trim()
-          && Number.isInteger(room.interval) && room.interval >= 1 && room.interval <= 90
-          && Number.isSafeInteger(room.last) && room.last >= 0 && room.last <= 8640000000000000)
-          .map(room => {
-            const id = /^[a-f0-9]{32}$/.test(room.id) && !ids.has(room.id) ? room.id : newId();
-            ids.add(id);
-            return { id, name: room.name.trim().slice(0, 24), interval: room.interval, last: room.last,
-              previous: Number.isSafeInteger(room.previous) && room.previous >= 0 && room.previous <= room.last ? room.previous : null };
-          });
+        return saved.filter(validTask).map(task => {
+          const id = /^[a-f0-9]{32}$/.test(task.id) && !ids.has(task.id) ? task.id : newId();
+          ids.add(id);
+          return taskData(task, id);
+        });
       }
     } catch {}
     return defaults();
@@ -181,15 +257,20 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
   }
 
   function level(room, now) {
+    if (room.due !== undefined) return Math.max(0, 1 + (now - room.due) / DAY);
     const date = new Date(now);
     const midnight = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-    const rain = rainDate === localDateTime(date).slice(0, 10) && room.name.toLowerCase().includes('eingang');
+    const rain = rainDate === localDateTime(date).slice(0, 10) && (room.preset === 'entry' || room.name.toLowerCase().includes('eingang'));
     const extra = rain ? Math.max(0, now - Math.max(room.last, midnight)) : 0;
     return (Math.max(0, now - room.last) + extra) / (DAY * room.interval);
   }
 
   function percent(value) { return Math.floor(value * 100); }
-  function state(value) { return value >= 1 ? 'due' : value >= .75 ? 'soon' : 'fine'; }
+  function state(value) { return value >= 1.5 ? 'late' : value >= 1 ? 'due' : value >= .75 ? 'soon' : 'fine'; }
+  function canUndo(room) { return room.due !== undefined ? room.done : room.previous !== null; }
+  function dueDate(room) {
+    return t('dueAt', { date: new Intl.DateTimeFormat(local(locales), { dateStyle: 'medium', timeStyle: 'short' }).format(room.due) });
+  }
   function notify(message) { $('notice').textContent = message; }
 
   function button(label, action, className = 'plain') {
@@ -208,21 +289,31 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
     const focusAction = focus?.dataset.action;
     const sorted = rooms.map(room => ({ room, value: level(room, now) }))
       .sort((a, b) => b.value - a.value);
-    const next = sorted[0];
-    const due = sorted.filter(entry => entry.value >= 1).length;
-    $('hero').dataset.state = next ? state(next.value) : 'empty';
-    $('hero-label').textContent = due ? due + (due === 1 ? ' Raum fällig' : ' Räume fällig') : 'Höchster Putz-Pegel';
-    $('hero-room').textContent = next?.room.name ?? 'Keine Räume';
-    $('hero-number').hidden = $('hero-clean').hidden = !next;
+    const active = sorted.filter(entry => !entry.room.done);
+    const completed = sorted.length - active.length;
+    const next = active[0];
+    const due = active.filter(entry => entry.value >= 1).length;
+    const urgency = next ? state(next.value) : 'empty';
+    const oneOff = next?.room.due !== undefined;
+    $('hero').dataset.state = urgency;
+    $('hero-label').textContent = t('next') + (due ? ' / ' + t('dueCount', { n: due }) : '');
+    $('hero-room').textContent = next ? taskName(next.room) : t('none');
+    $('hero-number').hidden = !next || oneOff;
+    $('hero-clean').hidden = !next;
     $('hero-value').textContent = next ? percent(next.value) : '';
-    $('hero-number').dataset.wide = $('hero-value').textContent.length > 3;
-    $('hero-detail').textContent = next ? (due ? 'Jetzt putzen.' : 'Noch im Putzintervall.') : 'Füge einen Raum hinzu.';
+    const preset = next && presets[next.room.preset];
+    $('hero-detail').textContent = !next ? t('addFirst') : preset ? local(preset.lines) : t(urgency);
+    $('hero-meta').textContent = oneOff ? dueDate(next.room) : '';
     $('hero-clean').onclick = next ? () => markClean(next.room.id) : null;
     $('hero-clean').disabled = busy;
     $('add').disabled = busy;
 
     const list = $('list');
+    const completedList = $('completed-list');
     list.replaceChildren();
+    completedList.replaceChildren();
+    $('completed').hidden = !completed;
+    $('completed-summary').textContent = t('completed') + ' (' + completed + ')';
     for (const { room, value } of sorted) {
       const row = document.createElement('li');
       row.className = 'room';
@@ -231,16 +322,20 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       row.innerHTML = '<div class="room-front"><button type="button" class="room-copy" data-action="clean"><span class="room-name"></span><span class="room-meta"></span><span class="track" aria-hidden="true"><span class="fill"></span></span></button><div class="room-pct"></div></div>';
       const clean = row.querySelector('.room-copy');
       clean.disabled = busy;
-      clean.setAttribute('aria-label', room.name + ' als geputzt markieren');
-      row.querySelector('.room-name').textContent = room.name;
-      row.querySelector('.room-meta').textContent = (value >= 1 ? 'Fällig · ' : '') +
-        'Alle ' + room.interval + (room.interval === 1 ? ' Tag' : ' Tage') +
-        ' · ' + (now - room.last < DAY ? 'vor weniger als 1 Tag' : 'vor ' + Math.floor((now - room.last) / DAY) + ' Tagen');
-      row.querySelector('.room-pct').textContent = percent(value) + ' %';
+      if (room.done) clean.setAttribute('aria-disabled', 'true');
+      clean.setAttribute('aria-label', room.done ? taskName(room) : t('mark', { name: taskName(room) }));
+      row.querySelector('.room-name').textContent = taskName(room);
+      const days = Math.floor((now - room.last) / DAY);
+      const meta = room.due !== undefined ? dueDate(room)
+        : t(room.interval === 1 ? 'everyOne' : 'every', { n: room.interval }) + ' · '
+          + t(days < 1 ? 'lessDay' : days === 1 ? 'dayAgo' : 'daysAgo', { n: days });
+      row.querySelector('.room-meta').textContent = room.done ? t('done') : (value >= 1 ? t('dueShort') + ' · ' : '') + meta;
+      row.querySelector('.room-pct').textContent = room.done ? '✓' : room.due === undefined ? percent(value) + ' %' : '';
+      row.querySelector('.track').hidden = Boolean(room.done);
       row.querySelector('.fill').style.width = Math.min(100, value * 100) + '%';
 
       const menu = button('⋯', 'menu', 'plain room-menu');
-      menu.setAttribute('aria-label', 'Aktionen für ' + room.name);
+      menu.setAttribute('aria-label', t('actions', { name: taskName(room) }));
       menu.setAttribute('aria-expanded', String(expanded === room.id));
       menu.setAttribute('aria-controls', 'actions-' + room.id);
       row.firstElementChild.append(menu);
@@ -248,14 +343,14 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       actions.id = 'actions-' + room.id;
       actions.className = 'actions';
       actions.hidden = expanded !== room.id;
-      actions.append(button('Geputzt', 'clean'), button('Bearbeiten', 'edit'),
-        button('Löschen', 'delete', 'plain danger'), button('Reinigung rückgängig', 'undo'));
+      actions.append(button(t('done'), 'clean'), button(t('edit'), 'edit'),
+        button(t('delete'), 'delete', 'plain danger'), button(t('undo'), 'undo'));
       for (const item of actions.children) {
-        item.disabled = busy || (item.dataset.action === 'undo' && room.previous === null);
-        item.hidden = actionSet !== 'all' && (actionSet === 'undo' ? item.dataset.action !== 'undo' : !['edit', 'delete'].includes(item.dataset.action));
+        item.disabled = busy || (item.dataset.action === 'undo' && !canUndo(room));
+        item.hidden = (room.done && item.dataset.action === 'clean') || actionSet !== 'all' && (actionSet === 'undo' ? item.dataset.action !== 'undo' : !['edit', 'delete'].includes(item.dataset.action));
       }
       row.append(actions);
-      list.append(row);
+      (room.done ? completedList : list).append(row);
       if (focusRoom === room.id) {
         const replacement = row.querySelector('[data-action="' + focusAction + '"]');
         (replacement && !replacement.hidden && !replacement.disabled && !replacement.closest('[hidden]') ? replacement : menu)
@@ -280,17 +375,20 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
 
   function markClean(id) {
     const last = Date.now();
-    return updateRoom(id, room => [{ ...room, last, previous: Math.min(room.last, last) }],
-      'Als geputzt markiert.');
+    const room = rooms.find(item => item.id === id);
+    if (!room || room.done) return;
+    if (room.due !== undefined) $('completed').open = true;
+    updateRoom(id, item => [item.due !== undefined ? { ...item, done: true }
+      : { ...item, last, previous: Math.min(item.last, last) }], t('marked'));
   }
 
-  $('list').addEventListener('pointerdown', event => {
+  document.querySelector('.sections').addEventListener('pointerdown', event => {
     const front = event.target.closest('.room-front');
     if (!front || event.target.closest('.room-menu') || !event.isPrimary || event.button !== 0) return;
     gesture = {
       id: front.closest('[data-room]').dataset.room, pointer: event.pointerId,
       x: event.clientX, y: event.clientY, started: performance.now(),
-      clean: Boolean(event.target.closest('.room-copy:enabled')),
+      clean: Boolean(event.target.closest('.room-copy:enabled:not([aria-disabled=true])')),
     };
   });
   document.addEventListener('pointercancel', () => { gesture = null; });
@@ -308,9 +406,9 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
     const room = rooms.find(item => item.id === id);
     if (!room) return;
     openActions(id, dx < 0 ? 'manage' : 'undo');
-    if (dx > 0 && room.previous === null) notify('Für diesen Raum gibt es keine Reinigung zum Rückgängigmachen.');
+    if (dx > 0 && !canUndo(room)) notify(t('noUndo'));
   });
-  $('list').addEventListener('click', event => {
+  document.querySelector('.sections').addEventListener('click', event => {
     const control = event.target.closest('[data-action]');
     if (!control || (control.classList.contains('room-copy') && event.pointerType === 'touch')) return;
     const id = control.closest('[data-room]').dataset.room;
@@ -321,81 +419,131 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       case 'edit': openRoom(room); break;
       case 'delete':
         deleting = room;
-        $('delete-description').textContent = '«' + room.name + '» wird aus der Liste entfernt.';
+        $('delete-description').textContent = t('deleteText', { name: taskName(room) });
         $('delete-dialog').showModal();
         break;
       case 'undo':
-        if (room.previous !== null) {
-          updateRoom(id, item => [{ ...item, last: item.previous, previous: null }], 'Reinigung rückgängig gemacht.');
+        if (canUndo(room)) {
+          updateRoom(id, item => [item.due !== undefined ? { ...item, done: false }
+            : { ...item, last: item.previous, previous: null }], t('undone'));
         }
         break;
     }
   });
 
-  function openRoom(room = null) {
-    editing = room;
-    $('room-title').textContent = room ? 'Raum bearbeiten' : 'Neuer Raum';
-    $('room-name').setCustomValidity('');
-    $('room-name').value = room?.name ?? '';
-    $('room-interval').value = room?.interval ?? 7;
-    $('room-date-label').hidden = !room;
-    $('room-date').setCustomValidity('');
-    $('room-date').required = Boolean(room);
-    $('room-date').max = localDateTime(new Date());
-    $('room-date').value = room ? localDateTime(new Date(room.last)) : '';
-    $('room-dialog').showModal();
-    $('room-name').focus();
+  function showScheduleFields() {
+    const once = $('task-type').value === 'once';
+    $('interval-label').hidden = once;
+    $('room-interval').disabled = once;
+    $('room-date-label').hidden = once || !editing;
+    $('room-date').disabled = once || !editing;
+    $('room-date').required = !once && Boolean(editing);
+    $('due-date-label').hidden = !once;
+    $('due-date').disabled = !once;
+    $('due-date').required = once;
   }
 
+  function showPresetLine(preset) {
+    $('preset-line').hidden = !preset;
+    $('preset-line').textContent = preset ? local(preset.lines) : '';
+  }
+
+  function openRoom(room = null) {
+    editing = room;
+    $('room-title').textContent = t(room ? 'editTask' : 'newTask');
+    $('preset').replaceChildren(new Option(t('custom'), ''),
+      ...Object.entries(presets).map(([id, preset]) => new Option(local(preset.names), id)));
+    $('preset').value = room?.preset ?? '';
+    showPresetLine(presets[room?.preset]);
+    $('room-name').setCustomValidity('');
+    $('room-name').value = room ? taskName(room) : '';
+    $('task-type').value = room?.due !== undefined ? 'once' : 'repeat';
+    $('task-type').disabled = Boolean(room);
+    $('type-label').hidden = Boolean(room);
+    $('room-interval').value = room?.interval ?? 7;
+    $('room-date').setCustomValidity('');
+    $('room-date').max = localDateTime(new Date());
+    $('room-date').value = room ? localDateTime(new Date(room.last)) : '';
+    const tonight = new Date();
+    tonight.setHours(23, 59, 0, 0);
+    $('due-date').setCustomValidity('');
+    $('due-date').value = localDateTime(room?.due !== undefined ? new Date(room.due) : tonight);
+    showScheduleFields();
+    $('room-dialog').showModal();
+    $(room ? 'room-name' : 'preset').focus();
+  }
+
+  $('preset').onchange = event => {
+    const preset = presets[event.target.value];
+    showPresetLine(preset);
+    if (!preset) return;
+    $('room-name').setCustomValidity('');
+    $('room-name').value = local(preset.names);
+    if (!editing) {
+      $('task-type').value = preset.once ? 'once' : 'repeat';
+      $('room-interval').value = preset.days ?? 7;
+      showScheduleFields();
+    }
+  };
+  $('task-type').onchange = showScheduleFields;
   $('add').onclick = () => openRoom();
   $('cancel-room').onclick = () => $('room-dialog').close();
   $('cancel-delete').onclick = () => $('delete-dialog').close();
   $('room-form').onsubmit = event => {
     event.preventDefault();
     if (busy) return;
-    const name = $('room-name').value.trim();
-    if (!name) {
-      $('room-name').setCustomValidity('Gib einen Raumnamen ein.');
+    const enteredName = $('room-name').value.trim();
+    if (!enteredName) {
+      $('room-name').setCustomValidity(t('needName'));
       $('room-name').reportValidity();
       return;
     }
-    const interval = $('room-interval').valueAsNumber;
     const room = editing;
     if (room && rooms.find(item => item.id === room.id) !== room) {
-      notify('Dieser Raum wurde inzwischen geändert. Öffne ihn erneut.');
-    } else if (room) {
-      const last = $('room-date').value === localDateTime(new Date(room.last)) ? room.last : new Date($('room-date').value).getTime();
-      if (!Number.isFinite(last) || last < 0 || last > Date.now()) {
-        $('room-date').setCustomValidity('Gib ein Datum zwischen 1970 und heute ein.');
-        $('room-date').reportValidity();
-        return;
-      }
-      updateRoom(room.id, item => [{ ...item, name, interval, last, previous: last === item.last ? item.previous : null }], 'Raum gespeichert.');
-    } else {
-      saveRooms([...rooms, { id: newId(), name, interval, last: Date.now(), previous: null }], 'Raum hinzugefügt.');
+      notify(t('changed'));
+      $('room-dialog').close();
+      return;
     }
+    const preset = $('preset').value;
+    const name = preset && enteredName === local(presets[preset].names) ? presets[preset].names[0] : enteredName;
+    const once = $('task-type').value === 'once';
+    const now = Date.now();
+    const dateField = $(once ? 'due-date' : 'room-date');
+    const original = once ? room?.due : room?.last;
+    const usesDate = once || Boolean(room);
+    const date = original !== undefined && dateField.value === localDateTime(new Date(original)) ? original : new Date(dateField.value).getTime();
+    if (usesDate && (!validTime(date) || (!once && date > now))) {
+      dateField.setCustomValidity(t('badDate'));
+      dateField.reportValidity();
+      return;
+    }
+    const last = once ? room?.last ?? now : room ? date : now;
+    const task = taskData({ id: room?.id ?? newId(), name, interval: once ? 1 : $('room-interval').valueAsNumber,
+      last, previous: room?.last === last ? room.previous : null, preset,
+      ...(once ? { due: date, done: room?.done ?? false } : {}) });
+    if (room) updateRoom(room.id, () => [task], t('saved'));
+    else saveRooms([...rooms, task], t('added'));
     $('room-dialog').close();
   };
-  $('room-name').oninput = () => $('room-name').setCustomValidity('');
-  $('room-date').oninput = () => $('room-date').setCustomValidity('');
+  for (const id of ['room-name', 'room-date', 'due-date']) $(id).oninput = () => $(id).setCustomValidity('');
   $('delete-form').onsubmit = event => {
     event.preventDefault();
     if (busy) return;
     if (rooms.find(room => room.id === deleting.id) === deleting) {
-      updateRoom(deleting.id, () => [], 'Raum gelöscht.');
+      updateRoom(deleting.id, () => [], t('deleted'));
     } else {
-      notify('Dieser Raum wurde inzwischen geändert. Prüfe die Liste erneut.');
+      notify(t('changed'));
     }
     $('delete-dialog').close();
   };
 
   function renderHousehold() {
     const ready = mode === 'shared';
-    $('household-button').textContent = ready ? 'Haushalt · Heimnetz' : 'Haushalt';
+    $('household-button').textContent = t('household');
     $('sync-status').textContent = ready
-      ? (reachable ? 'Diese Liste wird von allen Geräten im Haushalt geteilt.' : 'Haushalt nicht erreichbar. Angezeigt wird der zuletzt geladene Stand.')
-      : mode === 'setup' ? 'Übernimm diese Räume als gemeinsame Liste für deinen Haushalt.'
-      : 'Die Räume sind in diesem Browser gespeichert.';
+      ? (reachable ? t('shared') : t('offline'))
+      : mode === 'setup' ? t('setup')
+      : t('local');
     $('start-household').hidden = mode !== 'setup';
     $('start-household').disabled = busy || !reachable;
     $('household-link-label').hidden = $('copy-link').hidden = !ready;
@@ -422,7 +570,7 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
         localStorage.setItem(KEY, JSON.stringify(rooms));
         notify(message);
       } catch {
-        notify('Änderungen bleiben bis zum Schliessen der Seite verfügbar.');
+        notify(t('localTemp'));
       }
       render();
       return;
@@ -436,18 +584,18 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       });
       if (response.status === 409) {
         adopt(await response.json());
-        notify('Die Liste wurde auf einem anderen Gerät geändert. Prüfe die aktuelle Liste und wiederhole deine Änderung.');
+        notify(t('conflict'));
       } else if (response.ok) {
         adopt(await response.json());
         notify(message);
       } else if (response.status === 400) {
-        notify('Der Haushalt konnte diese Eingabe nicht speichern. Prüfe die Raumdaten.');
+        notify(t('saveError'));
       } else {
         throw new Error('Household unavailable');
       }
     } catch {
       reachable = false;
-      notify('Keine Bestätigung vom Haushalt erhalten. Prüfe den aktuellen Stand vor einem neuen Versuch.');
+      notify(t('connectionError'));
     } finally {
       busy = false;
       render();
@@ -481,11 +629,11 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
 
   $('household-button').onclick = () => { $('household-dialog').showModal(); refreshHousehold(); };
   $('close-household').onclick = () => $('household-dialog').close();
-  $('start-household').onclick = () => saveRooms(rooms, 'Haushalt eingerichtet.', true);
+  $('start-household').onclick = () => saveRooms(rooms, t('householdReady'), true);
   $('export').onclick = () => {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([JSON.stringify(rooms, null, 2)], { type: 'application/json' }));
-    link.download = 'putz-pegel-raeume.json';
+    link.download = 'clean-now-tasks.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
@@ -499,35 +647,31 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       const data = JSON.parse(await file.text());
       const ids = new Set();
       if (!Array.isArray(data) || data.length > 500 || data.some(room => {
-        if (!room || typeof room.id !== 'string' || !/^[a-f0-9]{32}$/.test(room.id) || ids.has(room.id)
-          || typeof room.name !== 'string' || !room.name.trim() || room.name.length > 24
-          || !Number.isInteger(room.interval) || room.interval < 1 || room.interval > 90
-          || !Number.isSafeInteger(room.last) || room.last < 0 || room.last > 8640000000000000
-          || (room.previous !== null && (!Number.isSafeInteger(room.previous) || room.previous < 0 || room.previous > room.last))) return true;
+        if (!validTask(room) || typeof room.id !== 'string' || !/^[a-f0-9]{32}$/.test(room.id) || ids.has(room.id)
+          || (room.previous !== null && (!validTime(room.previous) || room.previous > room.last))) return true;
         ids.add(room.id);
         return false;
       })) throw new Error();
-      if (mode === 'shared' || !confirm('Die aktuell in diesem Browser gespeicherten Räume durch diese Datei ersetzen?')) return;
-      saveRooms(data.map(({ id, name, interval, last, previous }) => ({ id, name, interval, last, previous })), 'Räume importiert.');
-      $('sync-status').textContent = 'Räume importiert.' + (mode === 'setup' ? ' Übernimm sie jetzt als gemeinsame Liste.' : '');
+      if (mode === 'shared' || !confirm(t('replace'))) return;
+      saveRooms(data.map(task => taskData(task)), t('imported'));
+      $('sync-status').textContent = t('imported') + (mode === 'setup' ? ' ' + t('setup') : '');
     } catch {
-      $('sync-status').textContent = 'Diese Datei enthält keine gültige Putz-Pegel-Raumliste.';
+      $('sync-status').textContent = t('badImport');
     }
   };
   $('copy-link').onclick = async () => {
     try {
       await navigator.clipboard.writeText($('household-link').value);
-      $('sync-status').textContent = 'Haushaltslink kopiert.';
+      $('sync-status').textContent = t('copied');
     } catch {
       $('household-link').select();
-      $('sync-status').textContent = 'Kopiere den markierten Link.';
+      $('sync-status').textContent = t('selectLink');
     }
   };
 
   $('weather-button').onclick = async () => {
-    const weather = $('weather');
     $('weather-button').disabled = true;
-    weather.textContent = 'Regen wird geprüft …';
+    setWeather('rainLoading');
     let querying = false;
     try {
       const { coords } = await new Promise((resolve, reject) => {
@@ -542,18 +686,17 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
       const amount = daily?.precipitation_sum?.[0];
       if (!Number.isFinite(amount)) throw new Error();
       rainDate = amount > .2 ? daily.time[0] : '';
-      weather.textContent = rainDate ? 'Heute Regen (' + amount + ' mm). Der Pegel am Eingang steigt seit Mitternacht doppelt so schnell.'
-        : 'Heute trocken. Für den Eingang gilt das normale Intervall.';
+      setWeather(rainDate ? 'rainYes' : 'rainNo', { n: amount });
     } catch (error) {
       rainDate = '';
-      weather.textContent = querying ? 'Wetterdienst nicht erreichbar.' : error?.code === 1 ? 'Standortzugriff verweigert.' : 'Standort nicht verfügbar.';
+      setWeather(querying ? 'rainError' : error?.code === 1 ? 'locationDenied' : 'locationError');
     } finally {
       $('weather-button').disabled = false;
       render();
     }
   };
 
-  render();
+  applyLanguage();
   if (location.protocol !== 'file:') {
     refreshHousehold();
     setInterval(() => { if (mode !== 'local' && !document.hidden) refreshHousehold(); }, 5000);
@@ -562,7 +705,7 @@ input{min-width:0;width:100%;min-height:44px;border:1px solid var(--ink);padding
   setInterval(() => {
     if (rainDate && rainDate !== localDateTime(new Date()).slice(0, 10)) {
       rainDate = '';
-      $('weather').textContent = 'Regenstatus abgelaufen. Prüfe das Wetter erneut.';
+      setWeather('rainExpired');
     }
     if (!gesture) render();
   }, 60000);

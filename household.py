@@ -16,6 +16,7 @@ MAX_BODY = 256_000
 STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/copy.js": ("copy.js", "text/javascript; charset=utf-8"),
     **{
         f"/fonts/{name}.woff2": (f"fonts/{name}.woff2", "font/woff2")
         for name in ("Zuricc-Regular", "Zuricc-Black", "ZuriccDisplay-Black")
@@ -26,21 +27,32 @@ STATIC = {
 def valid_rooms(rooms):
     if not isinstance(rooms, list) or len(rooms) > 500:
         return False
+    required = {"id", "name", "interval", "last", "previous"}
+    optional = {"preset", "due", "done"}
+    presets = {"lawn", "parents", "sheets", "dental", "plants", "bills", "entry", "kitchen", "bathroom", "living"}
     ids = set()
     for room in rooms:
-        if not isinstance(room, dict) or room.keys() != {"id", "name", "interval", "last", "previous"}:
+        if not isinstance(room, dict) or not required <= room.keys() <= required | optional:
             return False
         room_id, name, interval = room["id"], room["name"], room["interval"]
         last, previous = room["last"], room["previous"]
         if not isinstance(room_id, str) or not re.fullmatch(r"[a-f0-9]{32}", room_id) or room_id in ids:
             return False
-        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 24:
+        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 60:
             return False
-        if type(interval) is not int or not 1 <= interval <= 90:
+        if type(interval) is not int or not 1 <= interval <= 3650:
             return False
         if type(last) is not int or not 0 <= last <= 8_640_000_000_000_000:
             return False
         if previous is not None and (type(previous) is not int or not 0 <= previous <= last):
+            return False
+        if "preset" in room and (not isinstance(room["preset"], str) or room["preset"] not in presets):
+            return False
+        if "due" in room:
+            due = room["due"]
+            if type(due) is not int or not 0 <= due <= 8_640_000_000_000_000 or type(room.get("done")) is not bool:
+                return False
+        elif "done" in room:
             return False
         ids.add(room_id)
     return True
@@ -51,11 +63,17 @@ def read_household(db):
     return {"revision": revision, "rooms": json.loads(rooms) if rooms is not None else None}
 
 
+def urgency(room, now):
+    if "due" in room:
+        return max(0, 1 + (now - room["due"]) / DAY_MS)
+    return max(0, now - room["last"]) / (DAY_MS * room["interval"])
+
+
 def summary(rooms):
     now = time.time_ns() // 1_000_000
     levels = [
-        (max(0, now - room["last"]) * 100 / (DAY_MS * room["interval"]), room)
-        for room in rooms or []
+        (urgency(room, now) * 100, room)
+        for room in rooms or [] if not room.get("done")
     ]
     levels.sort(key=lambda entry: entry[0], reverse=True)
     return {
