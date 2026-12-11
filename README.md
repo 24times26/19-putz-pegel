@@ -1,6 +1,6 @@
 # Clean Now · Putz-Pegel
 
-**Tür 19** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Samstag, 19. Dezember 2026 · Lifehelp
+**Tür 13** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Sonntag, 13. Dezember 2026 · Lifehelp
 
 [Open Clean Now](https://24times26.github.io/19-putz-pegel/). The app follows your browser language (EN, DE, FR or ES) and falls back to English. The language picker overrides it for your device.
 
